@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: 'Roboto', sans-serif; color: #333333; padding: 20px; }
+        .container { margin: 0 auto;}
+        .img-container { text-align: center; margin-bottom: 20px; }
+        .btn { 
+            background-color: #1422d9;
+            color: #fff !important;
+            padding: 12px 24px; 
+            text-decoration: none; 
+            border-radius: 24px;
+            font-weight: bold;
+            display: inline-block;
+            letter-spacing: 1px;
+        }
+        p { line-height: 1.5;}
+        b { font-weight: 400; color: #1422d9;}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="img-container">
+            <img src="cid:logo" alt="Videoflix Logo" class="logo">
+        </div>
+        <p>Dear <b>{{ username }}</b>, <br>
+        Thank you for registering with <b>Videoflix</b>. To complete your registration and verify your email address, please click the link below:</p>
+        <a href="{{ activation_link }}" class="btn">Activate account</a>
+        <p>If you did not create an account with us, please disregard this email.</p>
+        <p>Best regards,</p>
+        <p>Your Videoflix Team</p>
+    </div>
+</body>
+</html>
