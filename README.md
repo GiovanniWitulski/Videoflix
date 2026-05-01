@@ -19,12 +19,15 @@ Videoflix is a video streaming platform backend built with **Django** and **Djan
 * **Asynchronous Tasks**: Redis & Django-RQ
 * **Video Processing**: FFmpeg
 * **Containerization**: Docker & Docker Compose
+* **Dependency Management**: Poetry (via pyproject.toml and poetry.lock)
+* **Tool Versioning**: mise (via mise.toml)
 
 ## Installation & Setup
 
 ### Prerequisites
 
 * Docker & Docker Compose installed.
+* mise and Poetry installed (optional)
 
 ### 1. Clone the repository
 ```bash
@@ -71,7 +74,9 @@ EMAIL_USE_SSL=False
 DEFAULT_FROM_EMAIL=default_from_email
 ```
 
-### 3. Build and Run with Docker
+### 3. Run the Application
+
+### Option A: Build and Run with Docker (Recommended)
 The project includes a docker-compose.yml to orchestrate the Backend, Database, and Redis services.
 
 ```bash
@@ -80,6 +85,15 @@ docker-compose up -d --build
 
 Note: The backend.entrypoint.sh script automatically runs migrations and creates a superuser if defined in the environment variables.
 
+
+### Option B: Local Development Setup (with mise & Poetry)
+If you prefer to run the Django server locally for development without the backend container.
+1. Install Tooling Versions: Run mise install to ensure the correct Python version is set up based on the mise.toml.
+2. Install Dependencies: Run poetry install to install all project packages defined in pyproject.toml.
+3. Activate Environment: Enter the virtual environment with poetry shell.
+4. Run Server: Apply migrations (python manage.py migrate) and start the server (python manage.py runserver).
+
+(Note: Even when running the backend locally, you will still need local or Dockerized instances of PostgreSQL and Redis to fully run the application).
 ## API Documentation
 
 The API uses **HTTP-Only Cookies** for authentication. The frontend does not need to handle tokens manually in headers, as they are automatically managed by the browser.
